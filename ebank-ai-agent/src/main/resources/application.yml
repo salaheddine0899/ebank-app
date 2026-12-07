@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ebank-ai-agent
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        model: ${LLM_MODEL:llama3.2}
+        temperature: 0.2
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            ebank-mcp-server:
+              url: ${MCP_EBANK_URL:http://localhost:9090/mcp}
+
+server:
+  port: 9091
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
